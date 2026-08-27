@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   QVESYS TUITION CENTRE - MODERN RESPONSIVE PAMPHLET & WEB STYLESHEET
+   Pure CSS3 - Smart Background Images, Responsive Grid, Glassmorphism, Print-Ready
+   ========================================================================== */
+
+/* --- 1. Design Tokens & Variables --- */
+:root {
+  --primary: #1d4ed8;
+  --primary-dark: #0f172a;
+  --primary-deep: #1e3a8a;
+  --primary-light: #3b82f6;
+  --primary-subtle: #eff6ff;
+
+  --accent-amber: #f59e0b;
+  --accent-orange: #ea580c;
+  --accent-rose: #f43f5e;
+  --accent-emerald: #10b981;
+  --accent-purple: #8b5cf6;
+  --accent-cyan: #06b6d4;
+  --accent-teal: #0d9488;
+
+  --bg-page: #f8fafc;
+  --bg-sheet: #ffffff;
+  --bg-block: #f8fafc;
+  --bg-block-hover: #ffffff;
+
+  --text-main: #1e293b;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+
+  --border-color: #e2e8f0;
+  --border-focus: #93c5fd;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-sheet: 0 24px 60px -12px rgba(15, 23, 42, 0.22), 0 8px 24px -4px rgba(15, 23, 42, 0.1);
+  --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+  --shadow-btn: 0 4px 14px rgba(0, 0, 0, 0.15);
+
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- 2. CSS Reset & Base Styles --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #0f172a;
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 16px 80px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-smooth);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- 3. Smart Ambient Background Image Layer --- */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(30, 58, 138, 0.72) 0%, rgba(15, 23, 42, 0.88) 100%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.85) 100%),
+    url('images/classroom-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  z-index: -1;
+  transform: scale(1.02);
+  filter: brightness(0.95);
+  pointer-events: none;
+}
+
+/* --- 4. Main Single-Page Pamphlet Canvas --- */
+.pamphlet-sheet {
+  width: 100%;
+  max-width: 1080px;
+  background: rgba(255, 255, 255, 0.985);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sheet);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: fadeInSheet 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInSheet {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 5. Pamphlet Header with Smart Background Overlay --- */
+.pamphlet-header {
+  position: relative;
+  background: 
+    linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 58, 138, 0.85) 50%, rgba(29, 78, 216, 0.82) 100%),
+    url('images/header-bg.jpg') center/cover no-repeat;
+  color: #ffffff;
+  padding: 0 0 22px 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.pamphlet-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f59e0b, #ec4899, #3b82f6, #10b981);
+}
+
+/* Top Admissions Ribbon */
+.top-admissions-ribbon {
+  background: linear-gradient(90deg, #c2410c, #ea580c, #f97316, #ea580c, #c2410c);
+  background-size: 200% auto;
+  color: #ffffff;
+  text-align: center;
+  padding: 7px 16px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  animation: ribbonGlow 4s linear infinite;
+}
+
+@keyframes ribbonGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.star-sparkle {
+  display: inline-block;
+  animation: sparkle 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes sparkle {
+  0% { opacity: 0.4; transform: scale(0.85) rotate(-5deg); }
+  100% { opacity: 1; transform: scale(1.2) rotate(10deg); }
+}
+
+/* Header Main Row */
+.header-main-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px 16px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-logo-icon {
+  background: #ffffff;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  min-width: 96px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  transition: var(--transition-smooth);
+}
+
+.header-logo-icon:hover {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+.brand-logo-img {
+  max-height: 48px;
+  max-width: 120px;
+  width: auto;
+  object-fit: contain;
+}
+
+.institute-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #fde047;
+  text-transform: uppercase;
+  background: rgba(254, 224, 71, 0.15);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(254, 224, 71, 0.3);
+  margin-bottom: 4px;
+}
+
+.pamphlet-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.pamphlet-title .title-highlight {
+  color: #93c5fd;
+  text-shadow: 0 0 16px rgba(147, 197, 253, 0.4);
+}
+
+.pamphlet-tagline {
+  font-family: var(--font-heading);
+  font-size: clamp(0.88rem, 1.3vw, 1.02rem);
+  font-weight: 700;
+  color: #fef08a;
+  margin-top: 3px;
+  letter-spacing: 0.2px;
+}
+
+/* Quick Action Capsule Buttons */
+.header-contact-capsule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.capsule-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  transition: var(--transition-smooth);
+}
+
+.call-capsule {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.call-capsule:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.wa-capsule {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.wa-capsule:hover {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.5);
+}
+
+/* Hero Highlight Strip (3 Feature Cards) */
+.hero-highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 0 28px;
+  margin-top: 4px;
+}
+
+.strip-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+  backdrop-filter: blur(10px);
+}
+
+.strip-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.strip-class {
+  background: #ffffff;
+  border: 2px solid #bfdbfe;
+}
+.strip-class .strip-value { color: #1e40af; }
+
+.strip-time {
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+}
+.strip-time .strip-value { color: #b45309; }
+
+.strip-admission {
+  background: #fff1f2;
+  border: 2px solid #fecdd3;
+}
+.strip-admission .strip-value { color: #e11d48; }
+
+.strip-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.strip-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.strip-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.strip-value {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* --- 6. Pamphlet 2-Column Grid Layout --- */
+.pamphlet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 20px;
+  padding: 24px 28px;
+}
+
+.pamphlet-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Common Block Container */
+.p-block {
+  background: var(--bg-block);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+}
+
+.p-block:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-hover);
+}
+
+.block-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px dashed #cbd5e1;
+  padding-bottom: 10px;
+}
+
+.b-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.b-title {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.2px;
+}
+
+/* --- 7. Left Column Blocks --- */
+
+/* Features List Grid (Why Choose Us) */
+.features-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.feature-item {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: var(--transition-smooth);
+}
+
+.feature-item:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: var(--shadow-card);
+}
+
+.f-emoji {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.f-content strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-dark);
+  line-height: 1.3;
+}
+
+.f-content p {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+/* Subjects Covered Compact Pills */
+.subjects-compact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sub-pill {
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  transition: var(--transition-smooth);
+  cursor: default;
+}
+
+.sub-pill:hover {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--shadow-card);
+}
+
+.sub-emoji {
+  font-size: 1rem;
+}
+
+/* Highlights Grid */
+.highlights-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.h-pill {
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+  border: 1px solid #fed7aa;
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #9a3412;
+  display: flex;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.h-pill:hover {
+  border-color: #f97316;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(249, 115, 22, 0.15);
+}
+
+/* --- 8. Right Column Blocks --- */
+
+/* Daily Schedule Rows */
+.schedule-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sched-row {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: var(--transition-smooth);
+}
+
+.sched-row:hover {
+  border-color: #93c5fd;
+  transform: translateX(4px);
+  box-shadow: var(--shadow-card);
+}
+
+.sched-time {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.s-arrival .sched-time { background: #dbeafe; color: #1e40af; }
+.s-study .sched-time { background: #fef3c7; color: #92400e; }
+.s-break .sched-time { background: #f1f5f9; color: #475569; }
+.s-homework .sched-time { background: #d1fae5; color: #065f46; }
+.s-games .sched-time { background: #ede9fe; color: #5b21b6; }
+
+.sched-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sched-act {
+  font-size: 0.84rem;
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.sched-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* --- Smart Visual Activities Card --- */
+.activities-visual-card {
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1.5px solid var(--border-color);
+  position: relative;
+}
+
+.activities-img-wrapper {
+  position: relative;
+  height: 120px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.activities-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.activities-visual-card:hover .activities-banner-img {
+  transform: scale(1.06);
+}
+
+.activities-banner-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.85) 100%);
+}
+
+.activities-banner-content {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  right: 14px;
+  color: #ffffff;
+  z-index: 2;
+}
+
+.act-smart-tag {
+  display: inline-block;
+  background: #f59e0b;
+  color: #0f172a;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+
+.act-smart-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+/* Activities Grid */
+.activities-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.act-card {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+
+.act-card:hover {
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.act-card span {
+  font-size: 1.05rem;
+}
+
+.activities-summary-box {
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.activities-quote {
+  font-size: 0.78rem;
+  color: #78350f;
+  line-height: 1.45;
+}
+
+.activities-quote strong {
+  color: #9a3412;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Admissions Call To Action Block */
+.admission-cta-block {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border: 2px solid #fed7aa;
+}
+
+.cta-banner {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.cta-heading {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #c2410c;
+  line-height: 1.2;
+}
+
+.cta-tag {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9a3412;
+  margin-top: 2px;
+}
+
+/* Contact Details Compact */
+.contact-details-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.c-item {
+  background: #ffffff;
+  border: 1.5px solid #fdba74;
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: var(--transition-smooth);
+}
+
+.c-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.15);
+  border-color: #f97316;
+}
+
+.c-icon-badge {
+  font-size: 1.25rem;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffedd5;
+  flex-shrink: 0;
+}
+
+.c-wa-bg {
+  background: #dcfce7;
+}
+
+.c-mail-bg {
+  background: #ede9fe;
+}
+
+.c-data {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.c-type {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #9a3412;
+}
+
+.c-link {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.c-link:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.c-text {
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* CTA Action Buttons */
+.cta-buttons-row {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 800;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+.btn-join {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+}
+
+.btn-join:hover {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.5);
+}
+
+.btn-call {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.35);
+}
+
+.btn-call:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(30, 64, 175, 0.45);
+}
+
+/* --- 9. Pamphlet Footer --- */
+.pamphlet-bottom {
+  background: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 0.78rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pamphlet-bottom strong {
+  color: #fde047;
+}
+
+.footer-link {
+  color: #fde047;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+}
+
+/* --- 10. Mobile Sticky Floating Quick-Contact Bar --- */
+.mobile-sticky-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  padding: 10px 14px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 100;
+  gap: 10px;
+}
+
+.m-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: center;
+  transition: var(--transition-smooth);
+}
+
+.m-call-btn {
+  background: #1e40af;
+  color: #ffffff;
+}
+
+.m-wa-btn {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+/* --- 11. Responsive Breakpoints & Adaptive Layout --- */
+
+/* Tablet (<= 920px) */
+@media (max-width: 920px) {
+  body {
+    padding: 14px 10px 80px;
+  }
+
+  .pamphlet-grid {
+    grid-template-columns: 1fr;
+    padding: 18px 20px;
+    gap: 16px;
+  }
+
+  .hero-highlights-strip {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 20px;
+    gap: 10px;
+  }
+
+  .header-main-row {
+    padding: 16px 20px 12px;
+  }
+
+  .header-logo-icon {
+    height: 56px;
+    min-width: 80px;
+  }
+}
+
+/* Small Tablet & Large Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .hero-highlights-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .header-main-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .header-brand {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .header-contact-capsule {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mobile-sticky-bar {
+    display: flex;
+  }
+}
+
+/* Mobile Devices (<= 560px) */
+@media (max-width: 560px) {
+  body {
+    padding: 8px 6px 84px;
+  }
+
+  .pamphlet-sheet {
+    border-radius: var(--radius-lg);
+  }
+
+  .pamphlet-grid {
+    padding: 14px 12px;
+  }
+
+  .features-list-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activities-compact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .highlights-compact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-buttons-row {
+    flex-direction: column;
+  }
+
+  .pamphlet-title {
+    font-size: 1.5rem;
+  }
+
+  .ribbon-txt {
+    font-size: 0.72rem;
+    letter-spacing: 0.2px;
+  }
+
+  .activities-img-wrapper {
+    height: 100px;
+  }
+}
+
+/* Ultra-Compact Mobile (<= 380px) */
+@media (max-width: 380px) {
+  .header-contact-capsule {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .capsule-item {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .m-btn {
+    font-size: 0.8rem;
+    padding: 9px 8px;
+  }
+}
+
+/* --- 12. Print Optimization --- */
+@media print {
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    color: #000000 !important;
+  }
+
+  .page-backdrop,
+  .mobile-sticky-bar {
+    display: none !important;
+  }
+
+  .pamphlet-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .pamphlet-header,
+  .top-admissions-ribbon,
+  .admission-cta-block,
+  .strip-card,
+  .feature-item,
+  .sched-row,
+  .h-pill {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
